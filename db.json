@@ -1,0 +1,91 @@
+{
+  "usuarios": [
+    { "id": 1, "usuario": "vendedor00", "password": "12345", "rol": "vendedor" },
+    { "id": 2, "usuario": "administrador01", "password": "12345", "rol": "administrador" }
+  ],
+  "productos": [
+    {
+      "id": 1,
+      "nombre": "Corrediza Slim",
+      "categoria": "Aluminio",
+      "precio": 1800,
+      "foto": "https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=900&q=80",
+      "descripcion": "Perfil elegante y alta luminosidad para espacios modernos.",
+      "stock": 12
+    },
+    {
+      "id": 2,
+      "nombre": "Monorriel PVC",
+      "categoria": "PVC",
+      "precio": 1450,
+      "foto": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80",
+      "descripcion": "Diseño práctico, ahorro energético y excelente aislamiento.",
+      "stock": 18
+    },
+    {
+      "id": 3,
+      "nombre": "Elevable Premium",
+      "categoria": "Aislante",
+      "precio": 2200,
+      "foto": "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=900&q=80",
+      "descripcion": "Sellado superior con tecnología de alto rendimiento para interiores y exteriores.",
+      "stock": 9
+    }
+  ],
+  "cotizaciones": [
+    {
+      "id": 1,
+      "nombre": "Ana Martínez",
+      "telefono": "600123456",
+      "tipoServicio": "Instalación",
+      "detalles": "Vivienda unifamiliar en Madrid, 3m x 2m.",
+      "estado": "Pendiente",
+      "fecha": "2026-08-25"
+    }
+  ],
+  "ventas": [
+    {
+      "id": 1,
+      "cliente": "Elena Ruiz",
+      "producto": "Corrediza Slim",
+      "monto": 1800,
+      "fecha": "2026-08-20"
+    }
+  ],
+  "mensajes_contacto": [
+    {
+      "id": 1,
+      "nombre": "Carlos Gómez",
+      "correo": "carlos@correo.com",
+      "asunto": "Consulta",
+      "mensaje": "Necesito información sobre ventanas para oficina.",
+      "fecha": "2026-08-20"
+    }
+  ],
+  "galeria": [
+    {
+      "id": 1,
+      "titulo": "Proyecto Residencial Madrid",
+      "fotoAntes": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80",
+      "fotoDespues": "https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=900&q=80",
+      "descripcion": "Renovación completa con aluminio premium y mayor luminosidad.",
+      "fecha": "2026-08-15"
+    }
+  ],
+  "testimonios": [
+    {
+      "id": 1,
+      "nombre": "María Pérez",
+      "comentario": "La instalación superó nuestras expectativas. La calidad, el acabado y la atención fueron impecables.",
+      "calificacion": 5,
+      "fecha": "2026-08-20"
+    },
+    {
+      "id": 2,
+      "nombre": "Carlos Gómez",
+      "comentario": "El equipo nos asesoró muy bien y las ventanas cambiaron por completo la oficina.",
+      "calificacion": 5,
+      "fecha": "2026-08-22"
+    }
+  ]
+}
