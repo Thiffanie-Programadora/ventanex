@@ -1,7 +1,26 @@
 {
   "usuarios": [
-    { "id": 1, "usuario": "vendedor00", "password": "12345", "rol": "vendedor" },
-    { "id": 2, "usuario": "administrador01", "password": "12345", "rol": "administrador" }
+    {
+      "id": 1,
+      "usuario": "vendedor00",
+      "password": "12345",
+      "rol": "vendedor"
+    },
+    {
+      "id": 2,
+      "usuario": "administrador01",
+      "password": "12345",
+      "rol": "administrador"
+    }
+  ],
+  "clientes": [
+    {
+      "id": 1,
+      "nombre": "Elena Ruiz",
+      "telefono": "+506 7000-1000",
+      "correo": "elena@correo.com",
+      "direccion": "Desamparados"
+    }
   ],
   "productos": [
     {
@@ -41,15 +60,49 @@
       "detalles": "Vivienda unifamiliar en Madrid, 3m x 2m.",
       "estado": "Pendiente",
       "fecha": "2026-08-25"
+    },
+    {
+      "nombre": "tifanny bejarano mora",
+      "telefono": "tifannyfwd@gmail.com",
+      "tipoServicio": "Mantenimiento",
+      "detalles": "",
+      "estado": "Completado / Atendido",
+      "fecha": "2026-08-28",
+      "id": 2
+    },
+    {
+      "fecha": "2026-08-28",
+      "nombre": "Prueba integraci�n",
+      "detalles": "2m x 1.5m",
+      "telefono": "test@ventanex.local",
+      "tipoServicio": "Instalaci�n",
+      "estado": "Con error / Cancelado",
+      "id": 3
+    },
+    {
+      "id": "1787952581517-kjmt92",
+      "nombre": "Amanda Blanco",
+      "telefono": "amanda@gmail.com",
+      "tipoServicio": "Mantenimiento",
+      "detalles": "Quiero mi mantenimiento ya ",
+      "estado": "Completado / Atendido",
+      "fecha": "2026-08-28"
     }
   ],
-  "ventas": [
+c  "ventas": [
     {
       "id": 1,
       "cliente": "Elena Ruiz",
       "producto": "Corrediza Slim",
       "monto": 1800,
       "fecha": "2026-08-20"
+    },
+    {
+      "cliente": "tifanny bejarano mora",
+      "monto": 25,
+      "producto": "Mantenimiento",
+      "fecha": "2026-08-28",
+      "id": 2
     }
   ],
   "mensajes_contacto": [
@@ -60,6 +113,14 @@
       "asunto": "Consulta",
       "mensaje": "Necesito información sobre ventanas para oficina.",
       "fecha": "2026-08-20"
+    },
+    {
+      "nombre": "tifanny bejarano mora",
+      "correo": "tifannyfwd@gmail.com",
+      "asunto": "cotizacion",
+      "mensaje": "Quiero un mantenimiento lo mas antes posible",
+      "fecha": "2026-08-28",
+      "id": 2
     }
   ],
   "galeria": [

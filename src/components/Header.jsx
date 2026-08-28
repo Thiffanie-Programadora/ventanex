@@ -1,18 +1,22 @@
+import { Link } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext.jsx';
+
 const navItems = [
-  { label: 'INICIO', href: '#inicio' },
+  { label: 'INICIO', href: '/' },
   { label: 'CATÁLOGO DE PRODUCTOS', href: '/catalogo' },
-  { label: 'SERVICIOS', href: '#servicios' },
-  { label: 'COTIZADOR EN LÍNEA', href: '#cotizador' },
-  { label: 'GALERÍA DE PROYECTOS', href: '#galeria' },
-  { label: 'TESTIMONIOS', href: '#testimonios' },
-  { label: 'CONTACTO', href: '#contacto' }
+  { label: 'SERVICIOS', href: '/servicios' },
+  { label: 'COTIZADOR EN LÍNEA', href: '/cotizador' },
+  { label: 'GALERÍA DE PROYECTOS', href: '/galeria' },
+  { label: 'CONTACTO', href: '/contacto' }
 ];
 
 export default function Header({ onOpenLogin, onLogout, session }) {
+  const { language, toggleLanguage, t } = useLanguage();
+  const labels = [t('nav.home'), t('nav.catalog'), t('nav.services'), t('nav.quote'), t('nav.gallery'), t('nav.contact')];
   return (
     <header className="topbar-wrap">
       <div className="topbar">
-        <div className="brand" aria-label="VENTANEX logo">
+        <Link className="brand" to="/" aria-label="VENTANEX logo">
           <div className="brand-mark" aria-hidden="true">
             <span className="mark-window" />
           </div>
@@ -20,19 +24,21 @@ export default function Header({ onOpenLogin, onLogout, session }) {
             <div className="brand-name">VENTANEX</div>
             <div className="brand-tag">SOLUCIONES EN VENTANAS Y CRISTALES</div>
           </div>
-        </div>
+        </Link>
 
         <div className="header-actions">
           {session ? (
             <button className="login-button" type="button" onClick={onLogout}>
-              CERRAR SESIÓN
+              {t('common.logout')}
             </button>
           ) : (
             <button className="login-button" type="button" onClick={onOpenLogin}>
-              LOGIN
+              {t('common.login')}
             </button>
           )}
-          <div className="lang-pill">ES</div>
+          <button className="lang-pill" type="button" onClick={toggleLanguage} aria-label="Cambiar idioma">
+            {language.toUpperCase()} / {language === 'es' ? 'EN' : 'ES'}
+          </button>
         </div>
       </div>
 
@@ -40,18 +46,10 @@ export default function Header({ onOpenLogin, onLogout, session }) {
         {navItems.map((item, index) => {
           const className = index === 0 ? 'nav-item active' : 'nav-item';
 
-          if (item.href.startsWith('#')) {
-            return (
-              <a key={item.label} href={item.href} className={className}>
-                {item.label}
-              </a>
-            );
-          }
-
           return (
-            <a key={item.label} href={item.href} className={className}>
-              {item.label}
-            </a>
+            <Link key={item.label} to={item.href} className={className}>
+              {labels[index]}
+            </Link>
           );
         })}
       </nav>

@@ -1,13 +1,15 @@
 import Header from '../components/Header.jsx';
+import { useLanguage } from '../context/LanguageContext.jsx';
 
 export default function CatalogPage({ onOpenLogin, session, onLogout }) {
+    const { t, language } = useLanguage();
   return (
     <div className="page-shell catalog-page">
       <Header onOpenLogin={onOpenLogin} session={session} onLogout={onLogout} />
       <main className="catalog-content">
         <div className="catalog-hero">
-          <p className="eyebrow">Catálogo</p>
-          <h1>Soluciones para cada espacio</h1>
+          <p className="eyebrow">{t('nav.catalog')}</p>
+          <h1>{language === 'en' ? 'Solutions for every space' : 'Soluciones para cada espacio'}</h1>
           <p>
             Descubre modelos de ventanas corredizas, elevables y de aluminio premium diseñados para
             hogares, oficinas y proyectos arquitectónicos.

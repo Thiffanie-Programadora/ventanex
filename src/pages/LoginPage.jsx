@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext.jsx';
 
 export default function LoginPage({ isOpen, onClose, onLogin, session }) {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const [form, setForm] = useState({ username: '', password: '' });
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -29,7 +31,7 @@ export default function LoginPage({ isOpen, onClose, onLogin, session }) {
     setSubmitting(false);
 
     if (!loggedUser) {
-      setError('Usuario o contraseña incorrectos');
+      setError(t('common.invalidLogin'));
       return;
     }
 
@@ -66,13 +68,13 @@ export default function LoginPage({ isOpen, onClose, onLogin, session }) {
           </div>
           <div>
             <div className="brand-name login-title">VENTANEX</div>
-            <div className="brand-tag login-subtitle">ACCESO CORPORATIVO</div>
+            <div className="brand-tag login-subtitle">{t('common.corporateAccess')}</div>
           </div>
         </div>
 
         <form className="login-form" onSubmit={handleSubmit}>
           <label className="field-label" htmlFor="username">
-            Usuario
+            {t('common.username')}
           </label>
           <input
             id="username"
@@ -80,12 +82,12 @@ export default function LoginPage({ isOpen, onClose, onLogin, session }) {
             type="text"
             value={form.username}
             onChange={handleChange}
-            placeholder="Ingrese su usuario"
+            placeholder={t('common.username')}
             autoComplete="username"
           />
 
           <label className="field-label" htmlFor="password">
-            Contraseña
+            {t('common.password')}
           </label>
           <input
             id="password"
@@ -93,14 +95,14 @@ export default function LoginPage({ isOpen, onClose, onLogin, session }) {
             type="password"
             value={form.password}
             onChange={handleChange}
-            placeholder="Ingrese su contraseña"
+            placeholder={t('common.password')}
             autoComplete="current-password"
           />
 
           {error && <p className="login-error">{error}</p>}
 
           <button type="submit" className="login-submit" disabled={submitting}>
-            {submitting ? 'Verificando...' : 'Iniciar sesión'}
+            {submitting ? t('common.signingIn') : t('common.signIn')}
           </button>
         </form>
       </div>
